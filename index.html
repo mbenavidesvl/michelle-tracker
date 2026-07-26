@@ -31,25 +31,13 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--text-dark);
-    min-height: 100vh;
-    padding-bottom: 60px;
-    padding-top: env(safe-area-inset-top);
-  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; padding-bottom: 60px; padding-top: env(safe-area-inset-top); }
 
-  .header {
-    background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 100%);
-    padding: 24px 20px 20px;
-    text-align: center;
-    padding-top: max(24px, env(safe-area-inset-top));
-  }
-
+  .header { background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 100%); padding: 24px 20px 20px; text-align: center; padding-top: max(24px, env(safe-area-inset-top)); }
   .header h1 { font-family: 'DM Serif Display', serif; color: var(--brown-pale); font-size: 26px; }
   .header p { color: var(--brown-light); font-size: 13px; margin-top: 4px; }
   .week-badge { display: inline-block; background: var(--blue-baby); color: var(--brown-dark); font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 20px; margin-top: 10px; }
+  .week-dates { display: block; color: var(--brown-light); font-size: 12px; margin-top: 6px; }
 
   .tabs { display: flex; background: var(--brown-pale); border-bottom: 1px solid #DDD0C4; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 10; }
   .tabs::-webkit-scrollbar { display: none; }
@@ -80,7 +68,7 @@
   .rest-label { font-size: 14px; font-weight: 500; color: var(--brown-mid); }
   .rest-note { font-size: 12px; color: var(--blue-mid); }
 
-  .reset-btn { display: block; width: 100%; padding: 15px; background: var(--brown-dark); color: var(--brown-pale); border: none; border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 6px; font-family: 'DM Sans', sans-serif; }
+  .reset-btn { display: block; width: 100%; padding: 15px; background: var(--pink-mid); color: white; border: none; border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 6px; font-family: 'DM Sans', sans-serif; }
 
   /* WATER */
   .water-section { background: var(--white); border-radius: 16px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(92,61,46,0.08); }
@@ -104,7 +92,8 @@
   .pr-sub { font-size: 13px; color: var(--text-light); margin-bottom: 16px; }
   .pr-item { border-top: 1px solid var(--brown-pale); padding: 14px 0; }
   .pr-item:first-of-type { border-top: none; }
-  .pr-exercise-name { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 10px; }
+  .pr-exercise-name { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .pr-delete-btn { font-size: 11px; color: var(--text-light); background: var(--brown-pale); border: none; border-radius: 8px; padding: 3px 8px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
   .pr-inputs { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
   .pr-input { flex: 1; padding: 10px 12px; border: 1.5px solid var(--brown-pale); border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text-dark); background: var(--cream); outline: none; }
   .pr-input:focus { border-color: var(--brown-light); }
@@ -122,12 +111,12 @@
   .pr-history-item.is-pr .h-weight { color: var(--pink-mid); }
   .section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brown-light); margin: 20px 0 10px; }
 
-  /* Install banner */
-  .install-banner { background: var(--brown-pale); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; display: flex; align-items: flex-start; gap: 12px; }
-  .install-icon { font-size: 22px; flex-shrink: 0; }
-  .install-text { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
-  .install-text strong { color: var(--text-dark); display: block; margin-bottom: 2px; }
-  .install-close { margin-left: auto; background: none; border: none; font-size: 18px; color: var(--text-light); cursor: pointer; flex-shrink: 0; padding: 0 0 0 8px; }
+  /* Add exercise */
+  .add-ex-row { display: flex; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--brown-pale); }
+  .add-ex-input { flex: 1; padding: 10px 12px; border: 1.5px solid var(--brown-pale); border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text-dark); background: var(--cream); outline: none; }
+  .add-ex-input:focus { border-color: var(--brown-light); }
+  .add-ex-btn { padding: 10px 14px; background: var(--brown-dark); color: var(--brown-pale); border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; white-space: nowrap; }
+  .pr-reset-btn { display: block; width: 100%; padding: 13px; background: var(--pink-pale); color: var(--pink-mid); border: 1.5px solid var(--pink-mid); border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -135,7 +124,8 @@
 <div class="header">
   <h1>Michelle's Tracker</h1>
   <p>Mon · Tue · Wed · Thu · Fri</p>
-  <div class="week-badge">Week 1</div>
+  <div class="week-badge" id="weekBadge">Week 1</div>
+  <span class="week-dates" id="weekDates"></span>
 </div>
 
 <div class="tabs">
@@ -147,15 +137,6 @@
 <!-- WORKOUT TAB -->
 <div id="tab-workout" class="content">
 
-  <div class="install-banner" id="installBanner">
-    <div class="install-icon">📲</div>
-    <div class="install-text">
-      <strong>Add to your Home Screen!</strong>
-      Tap the Share button in Safari → "Add to Home Screen" to use this like an app.
-    </div>
-    <button class="install-close" onclick="dismissBanner()">×</button>
-  </div>
-
   <div class="day-card">
     <div class="day-header" onclick="toggleDay('mon')">
       <div class="day-header-left"><div class="day-dot" style="background:#E8A4B0"></div><div><div class="day-title-text">Monday</div><div class="day-sub-text">Glutes & Quads · Heavy day</div></div></div>
@@ -163,9 +144,9 @@
     </div>
     <div class="exercise-list" id="day-mon">
       <div class="exercise-item" onclick="toggle('mon',0)"><div class="checkbox" id="mon-0"></div><div class="exercise-name" id="mon-name-0">Hip Thrust (heavy)</div><div class="exercise-sets">4 × 8</div></div>
-      <div class="exercise-item" onclick="toggle('mon',1)"><div class="checkbox" id="mon-1"></div><div class="exercise-name" id="mon-name-1">Bulgarian Split Squat</div><div class="exercise-sets">3 × 8–10 each</div></div>
-      <div class="exercise-item" onclick="toggle('mon',2)"><div class="checkbox" id="mon-2"></div><div class="exercise-name" id="mon-name-2">Leg Press – high stance</div><div class="exercise-sets">3 × 10–12</div></div>
-      <div class="exercise-item" onclick="toggle('mon',3)"><div class="checkbox" id="mon-3"></div><div class="exercise-name" id="mon-name-3">Leg Extension</div><div class="exercise-sets">3 × 12–15</div></div>
+      <div class="exercise-item" onclick="toggle('mon',1)"><div class="checkbox" id="mon-1"></div><div class="exercise-name" id="mon-name-1">Bulgarian Split Squat</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('mon',2)"><div class="checkbox" id="mon-2"></div><div class="exercise-name" id="mon-name-2">Leg Press – high stance</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('mon',3)"><div class="checkbox" id="mon-3"></div><div class="exercise-name" id="mon-name-3">Leg Extension</div><div class="exercise-sets">3 × 12</div></div>
     </div>
   </div>
 
@@ -175,11 +156,11 @@
       <div class="day-progress" id="prog-tue">0/5</div>
     </div>
     <div class="exercise-list" id="day-tue">
-      <div class="exercise-item" onclick="toggle('tue',0)"><div class="checkbox" id="tue-0"></div><div class="exercise-name" id="tue-name-0">Lat Pulldown</div><div class="exercise-sets">3 × 10–12</div></div>
-      <div class="exercise-item" onclick="toggle('tue',1)"><div class="checkbox" id="tue-1"></div><div class="exercise-name" id="tue-name-1">Seated Row Machine</div><div class="exercise-sets">3 × 10–12</div></div>
-      <div class="exercise-item" onclick="toggle('tue',2)"><div class="checkbox" id="tue-2"></div><div class="exercise-name" id="tue-name-2">Face Pulls</div><div class="exercise-sets">3 × 15</div></div>
-      <div class="exercise-item" onclick="toggle('tue',3)"><div class="checkbox" id="tue-3"></div><div class="exercise-name" id="tue-name-3">Cable Tricep Pushdown</div><div class="exercise-sets">3 × 12–15</div></div>
-      <div class="exercise-item" onclick="toggle('tue',4)"><div class="checkbox" id="tue-4"></div><div class="exercise-name" id="tue-name-4">Hammer Curls</div><div class="exercise-sets">3 × 12–15</div></div>
+      <div class="exercise-item" onclick="toggle('tue',0)"><div class="checkbox" id="tue-0"></div><div class="exercise-name" id="tue-name-0">Lat Pulldown</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('tue',1)"><div class="checkbox" id="tue-1"></div><div class="exercise-name" id="tue-name-1">Seated Row Machine</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('tue',2)"><div class="checkbox" id="tue-2"></div><div class="exercise-name" id="tue-name-2">Face Pulls</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('tue',3)"><div class="checkbox" id="tue-3"></div><div class="exercise-name" id="tue-name-3">Cable Tricep Pushdown</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('tue',4)"><div class="checkbox" id="tue-4"></div><div class="exercise-name" id="tue-name-4">Hammer Curls</div><div class="exercise-sets">3 × 12</div></div>
     </div>
   </div>
 
@@ -190,9 +171,9 @@
     </div>
     <div class="exercise-list" id="day-wed">
       <div class="exercise-item" onclick="toggle('wed',0)"><div class="checkbox" id="wed-0"></div><div class="exercise-name" id="wed-name-0">Stairmaster</div><div class="exercise-sets">15 min</div></div>
-      <div class="exercise-item" onclick="toggle('wed',1)"><div class="checkbox" id="wed-1"></div><div class="exercise-name" id="wed-name-1">In and Outs</div><div class="exercise-sets">3 × 15</div></div>
-      <div class="exercise-item" onclick="toggle('wed',2)"><div class="checkbox" id="wed-2"></div><div class="exercise-name" id="wed-name-2">Bicycle Crunches</div><div class="exercise-sets">3 × 15</div></div>
-      <div class="exercise-item" onclick="toggle('wed',3)"><div class="checkbox" id="wed-3"></div><div class="exercise-name" id="wed-name-3">Windshield Wipers</div><div class="exercise-sets">3 × 10–12 each</div></div>
+      <div class="exercise-item" onclick="toggle('wed',1)"><div class="checkbox" id="wed-1"></div><div class="exercise-name" id="wed-name-1">In and Outs</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('wed',2)"><div class="checkbox" id="wed-2"></div><div class="exercise-name" id="wed-name-2">Bicycle Crunches</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('wed',3)"><div class="checkbox" id="wed-3"></div><div class="exercise-name" id="wed-name-3">Windshield Wipers</div><div class="exercise-sets">3 × 12</div></div>
     </div>
   </div>
 
@@ -202,10 +183,10 @@
       <div class="day-progress" id="prog-thu">0/4</div>
     </div>
     <div class="exercise-list" id="day-thu">
-      <div class="exercise-item" onclick="toggle('thu',0)"><div class="checkbox" id="thu-0"></div><div class="exercise-name" id="thu-name-0">Hip Thrust – high rep</div><div class="exercise-sets">3 × 12–15</div></div>
-      <div class="exercise-item" onclick="toggle('thu',1)"><div class="checkbox" id="thu-1"></div><div class="exercise-name" id="thu-name-1">Bulgarian Split Squat</div><div class="exercise-sets">3 × 10 each</div></div>
-      <div class="exercise-item" onclick="toggle('thu',2)"><div class="checkbox" id="thu-2"></div><div class="exercise-name" id="thu-name-2">Glute Kickback Machine</div><div class="exercise-sets">3 × 12–15 each</div></div>
-      <div class="exercise-item" onclick="toggle('thu',3)"><div class="checkbox" id="thu-3"></div><div class="exercise-name" id="thu-name-3">Seated Hamstring Curl</div><div class="exercise-sets">3 × 12–15</div></div>
+      <div class="exercise-item" onclick="toggle('thu',0)"><div class="checkbox" id="thu-0"></div><div class="exercise-name" id="thu-name-0">Hip Thrust – high rep</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('thu',1)"><div class="checkbox" id="thu-1"></div><div class="exercise-name" id="thu-name-1">Bulgarian Split Squat</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('thu',2)"><div class="checkbox" id="thu-2"></div><div class="exercise-name" id="thu-name-2">Glute Kickback Machine</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('thu',3)"><div class="checkbox" id="thu-3"></div><div class="exercise-name" id="thu-name-3">Seated Hamstring Curl</div><div class="exercise-sets">3 × 12</div></div>
     </div>
   </div>
 
@@ -215,9 +196,9 @@
       <div class="day-progress" id="prog-fri">0/4</div>
     </div>
     <div class="exercise-list" id="day-fri">
-      <div class="exercise-item" onclick="toggle('fri',0)"><div class="checkbox" id="fri-0"></div><div class="exercise-name" id="fri-name-0">Cable Tricep Pushdown</div><div class="exercise-sets">3 × 12–15</div></div>
-      <div class="exercise-item" onclick="toggle('fri',1)"><div class="checkbox" id="fri-1"></div><div class="exercise-name" id="fri-name-1">Tricep Dip Machine</div><div class="exercise-sets">3 × 12–15</div></div>
-      <div class="exercise-item" onclick="toggle('fri',2)"><div class="checkbox" id="fri-2"></div><div class="exercise-name" id="fri-name-2">Dumbbell Bicep Curl</div><div class="exercise-sets">3 × 12–15</div></div>
+      <div class="exercise-item" onclick="toggle('fri',0)"><div class="checkbox" id="fri-0"></div><div class="exercise-name" id="fri-name-0">Cable Tricep Pushdown</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('fri',1)"><div class="checkbox" id="fri-1"></div><div class="exercise-name" id="fri-name-1">Tricep Dip Machine</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('fri',2)"><div class="checkbox" id="fri-2"></div><div class="exercise-name" id="fri-name-2">Dumbbell Bicep Curl</div><div class="exercise-sets">3 × 12</div></div>
       <div class="exercise-item" onclick="toggle('fri',3)"><div class="checkbox" id="fri-3"></div><div class="exercise-name" id="fri-name-3">Stairmaster</div><div class="exercise-sets">15 min</div></div>
     </div>
   </div>
@@ -249,11 +230,18 @@
 <div id="tab-pr" class="content" style="display:none;">
   <div class="pr-section">
     <div class="pr-title">Personal Records</div>
-    <div class="pr-sub">Log your weight each session — your PR and full history are saved automatically.</div>
+    <div class="pr-sub">Log your weight each session — your PR and full history are saved. Add custom exercises below!</div>
     <div class="section-eyebrow">Glutes & Legs</div>
     <div id="pr-list-glutes"></div>
     <div class="section-eyebrow">Back & Arms</div>
     <div id="pr-list-arms"></div>
+    <div class="section-eyebrow">Custom</div>
+    <div id="pr-list-custom"></div>
+    <div class="add-ex-row">
+      <input class="add-ex-input" id="newExName" placeholder="Add exercise (e.g. Hip Abductor)" />
+      <button class="add-ex-btn" onclick="addCustomExercise()">+ Add</button>
+    </div>
+    <button class="pr-reset-btn" onclick="resetAllPRs()">Reset all PRs ↺</button>
   </div>
 </div>
 
@@ -262,11 +250,28 @@
   const totals = { mon:4, tue:5, wed:4, thu:4, fri:4 };
   let water = [false,false,false];
   let prData = {};
+  let customExercises = [];
 
-  const prExercises = {
+  const builtinExercises = {
     glutes: ['Hip Thrust (heavy)','Bulgarian Split Squat','Leg Press','Leg Extension','Glute Kickback Machine','Seated Hamstring Curl'],
     arms: ['Lat Pulldown','Seated Row Machine','Cable Tricep Pushdown','Hammer Curls','Tricep Dip Machine','Dumbbell Bicep Curl']
   };
+
+  // Week calculation - start date May 8 2025
+  const START_DATE = new Date('2025-05-08');
+  function getWeekInfo() {
+    const now = new Date();
+    const diff = Math.floor((now - START_DATE) / (7 * 24 * 60 * 60 * 1000));
+    const weekNum = Math.max(1, diff + 1);
+    const weekStart = new Date(START_DATE);
+    weekStart.setDate(START_DATE.getDate() + (weekNum - 1) * 7);
+    const weekEnd = new Date(weekStart);
+    weekEnd.setDate(weekStart.getDate() + 6);
+    const opts = { month: 'short', day: 'numeric' };
+    const startStr = weekStart.toLocaleDateString('en-US', opts);
+    const endStr = weekEnd.toLocaleDateString('en-US', opts);
+    return { weekNum, range: `${startStr} – ${endStr}` };
+  }
 
   function formatDate(d) {
     return new Date(d).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
@@ -275,8 +280,11 @@
   function loadState() {
     try { const c = localStorage.getItem('michelle-checks'); if(c) Object.assign(checks, JSON.parse(c)); } catch(e){}
     try { const w = localStorage.getItem('michelle-water'); if(w) water = JSON.parse(w); } catch(e){}
-    try { const p = localStorage.getItem('michelle-prs-v2'); if(p) prData = JSON.parse(p); } catch(e){}
-    try { const b = localStorage.getItem('michelle-banner'); if(b==='hidden') document.getElementById('installBanner').style.display='none'; } catch(e){}
+    try { const p = localStorage.getItem('michelle-prs-v3'); if(p) prData = JSON.parse(p); } catch(e){}
+    try { const x = localStorage.getItem('michelle-custom-ex'); if(x) customExercises = JSON.parse(x); } catch(e){}
+    const info = getWeekInfo();
+    document.getElementById('weekBadge').textContent = `Week ${info.weekNum}`;
+    document.getElementById('weekDates').textContent = info.range;
     renderAll();
   }
 
@@ -321,11 +329,6 @@
     save('michelle-checks', checks);
   }
 
-  function dismissBanner() {
-    document.getElementById('installBanner').style.display='none';
-    localStorage.setItem('michelle-banner','hidden');
-  }
-
   function toggleBottle(i) { water[i]=!water[i]; renderWater(); save('michelle-water',water); }
 
   function renderWater() {
@@ -340,42 +343,47 @@
 
   function resetWater() { water=[false,false,false]; renderWater(); save('michelle-water',water); }
 
-  function renderPRs() {
-    ['glutes','arms'].forEach(group => {
-      const container = document.getElementById(`pr-list-${group}`);
-      container.innerHTML = '';
-      prExercises[group].forEach(ex => {
-        const data = prData[ex]||null;
-        const best = data?data.best:null;
-        const history = data?(data.history||[]):[];
-        const safeId = ex.replace(/[\s()]/g,'-');
-        const div = document.createElement('div');
-        div.className = 'pr-item';
-        const histHTML = history.length>0?`
-          <div class="pr-history-title">History</div>
-          <div class="pr-history-list">
-            ${[...history].reverse().map(h=>`
-              <div class="pr-history-item ${best&&h.weight===best.weight&&h.date===best.date?'is-pr':''}">
-                <span class="h-weight">${h.weight} lbs ${best&&h.weight===best.weight&&h.date===best.date?'🏆':''}</span>
-                <span class="h-date">${formatDate(h.date)}</span>
-              </div>`).join('')}
-          </div>` : '';
-        div.innerHTML = `
-          <div class="pr-exercise-name">${ex}</div>
-          <div class="pr-inputs">
-            <input class="pr-input" id="pr-input-${safeId}" type="number" inputmode="decimal" placeholder="Weight (lbs)" min="0"/>
-            <button class="pr-save-btn" onclick="savePR('${ex}')">Log</button>
+  function renderPRList(exercises, containerId, isCustom) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    exercises.forEach(ex => {
+      const data = prData[ex]||null;
+      const best = data?data.best:null;
+      const history = data?(data.history||[]):[];
+      const safeId = ex.replace(/[\s()]/g,'-');
+      const div = document.createElement('div');
+      div.className = 'pr-item';
+      const histHTML = history.length>0?`
+        <div class="pr-history-title">History</div>
+        <div class="pr-history-list">
+          ${[...history].reverse().map(h=>`
+            <div class="pr-history-item ${best&&h.weight===best.weight&&h.date===best.date?'is-pr':''}">
+              <span class="h-weight">${h.weight} lbs ${best&&h.weight===best.weight&&h.date===best.date?'🏆':''}</span>
+              <span class="h-date">${formatDate(h.date)}</span>
+            </div>`).join('')}
+        </div>` : '';
+      const deleteBtn = isCustom ? `<button class="pr-delete-btn" onclick="deleteCustomExercise('${ex}')">Remove</button>` : '';
+      div.innerHTML = `
+        <div class="pr-exercise-name">${ex} ${deleteBtn}</div>
+        <div class="pr-inputs">
+          <input class="pr-input" id="pr-input-${safeId}" type="number" inputmode="decimal" placeholder="Weight (lbs)" min="0"/>
+          <button class="pr-save-btn" onclick="savePR('${ex}')">Log</button>
+        </div>
+        <div class="pr-best ${best?'show':''}" id="pr-best-${safeId}">
+          <div class="pr-best-top">
+            <div class="pr-best-weight">🏆 ${best?best.weight+' lbs':''}</div>
+            <div class="pr-best-date">${best?'PR set '+formatDate(best.date):''}</div>
           </div>
-          <div class="pr-best ${best?'show':''}" id="pr-best-${safeId}">
-            <div class="pr-best-top">
-              <div class="pr-best-weight">🏆 ${best?best.weight+' lbs':''}</div>
-              <div class="pr-best-date">${best?'PR set '+formatDate(best.date):''}</div>
-            </div>
-            ${histHTML}
-          </div>`;
-        container.appendChild(div);
-      });
+          ${histHTML}
+        </div>`;
+      container.appendChild(div);
     });
+  }
+
+  function renderPRs() {
+    renderPRList(builtinExercises.glutes, 'pr-list-glutes', false);
+    renderPRList(builtinExercises.arms, 'pr-list-arms', false);
+    renderPRList(customExercises, 'pr-list-custom', true);
   }
 
   function savePR(ex) {
@@ -386,8 +394,32 @@
     if(!prData[ex]) prData[ex]={best:null,history:[]};
     prData[ex].history.push({weight:val,date:now});
     if(!prData[ex].best||val>=prData[ex].best.weight) prData[ex].best={weight:val,date:now};
-    save('michelle-prs-v2',prData);
+    save('michelle-prs-v3',prData);
     document.getElementById(`pr-input-${safeId}`).value='';
+    renderPRs();
+  }
+
+  function addCustomExercise() {
+    const input = document.getElementById('newExName');
+    const name = input.value.trim();
+    if(!name || customExercises.includes(name)) return;
+    customExercises.push(name);
+    save('michelle-custom-ex', customExercises);
+    input.value = '';
+    renderPRs();
+  }
+
+  function deleteCustomExercise(ex) {
+    if(!confirm(`Remove "${ex}" from your PR list?`)) return;
+    customExercises = customExercises.filter(e=>e!==ex);
+    save('michelle-custom-ex', customExercises);
+    renderPRs();
+  }
+
+  function resetAllPRs() {
+    if(!confirm('Reset ALL PR history? This cannot be undone.')) return;
+    prData = {};
+    save('michelle-prs-v3', prData);
     renderPRs();
   }
 
