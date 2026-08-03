@@ -9,43 +9,24 @@
 <title>Michelle's Tracker</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap');
-
   :root {
-    --brown-dark: #5C3D2E;
-    --brown-mid: #8B6355;
-    --brown-light: #C4A882;
-    --brown-pale: #F0E6D9;
-    --blue-baby: #B8D8E8;
-    --blue-light: #D6EAF4;
-    --blue-mid: #7BB8D4;
-    --pink-light: #F2D7DC;
-    --pink-mid: #E8A4B0;
-    --pink-pale: #FAF0F2;
-    --cream: #FBF7F3;
-    --text-dark: #3A2519;
-    --text-mid: #6B4C3B;
-    --text-light: #9B7B6B;
-    --white: #FFFFFF;
-    --check-green: #7BBF9E;
+    --brown-dark: #5C3D2E; --brown-mid: #8B6355; --brown-light: #C4A882; --brown-pale: #F0E6D9;
+    --blue-baby: #B8D8E8; --blue-light: #D6EAF4; --blue-mid: #7BB8D4;
+    --pink-mid: #E8A4B0; --pink-pale: #FAF0F2;
+    --cream: #FBF7F3; --text-dark: #3A2519; --text-mid: #6B4C3B; --text-light: #9B7B6B;
+    --white: #FFFFFF; --check-green: #7BBF9E;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
   body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; padding-bottom: 60px; padding-top: env(safe-area-inset-top); }
-
   .header { background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 100%); padding: 24px 20px 20px; text-align: center; padding-top: max(24px, env(safe-area-inset-top)); }
   .header h1 { font-family: 'DM Serif Display', serif; color: var(--brown-pale); font-size: 26px; }
   .header p { color: var(--brown-light); font-size: 13px; margin-top: 4px; }
   .week-badge { display: inline-block; background: var(--blue-baby); color: var(--brown-dark); font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 20px; margin-top: 10px; }
   .week-dates { display: block; color: var(--brown-light); font-size: 12px; margin-top: 6px; }
-
-  .tabs { display: flex; background: var(--brown-pale); border-bottom: 1px solid #DDD0C4; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 10; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { flex: 1; padding: 13px 10px; font-size: 13px; font-weight: 500; color: var(--text-light); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; text-align: center; transition: all 0.2s; }
+  .tabs { display: flex; background: var(--brown-pale); border-bottom: 1px solid #DDD0C4; position: sticky; top: 0; z-index: 10; }
+  .tab { flex: 1; padding: 13px 10px; font-size: 13px; font-weight: 500; color: var(--text-light); border-bottom: 2px solid transparent; cursor: pointer; text-align: center; transition: all 0.2s; }
   .tab.active { color: var(--brown-dark); border-bottom-color: var(--brown-dark); background: var(--cream); }
-
   .content { padding: 16px; max-width: 600px; margin: 0 auto; }
-
   .day-card { background: var(--white); border-radius: 16px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(92,61,46,0.08); }
   .day-header { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
   .day-header-left { display: flex; align-items: center; gap: 10px; }
@@ -56,6 +37,7 @@
   .day-progress.done { background: #D6F0E4; color: #3A8A63; }
   .exercise-list { padding: 0 16px 14px; display: none; }
   .exercise-list.open { display: block; }
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brown-light); padding: 10px 0 2px; }
   .exercise-item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--brown-pale); cursor: pointer; user-select: none; }
   .checkbox { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--brown-light); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; background: var(--white); }
   .checkbox.checked { background: var(--check-green); border-color: var(--check-green); }
@@ -63,14 +45,10 @@
   .exercise-name { font-size: 14px; color: var(--text-dark); flex: 1; }
   .exercise-name.done { text-decoration: line-through; color: var(--text-light); }
   .exercise-sets { font-size: 12px; color: var(--text-light); white-space: nowrap; }
-
   .rest-card { background: var(--blue-light); border-radius: 16px; padding: 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
   .rest-label { font-size: 14px; font-weight: 500; color: var(--brown-mid); }
   .rest-note { font-size: 12px; color: var(--blue-mid); }
-
   .reset-btn { display: block; width: 100%; padding: 15px; background: var(--pink-mid); color: white; border: none; border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 6px; font-family: 'DM Sans', sans-serif; }
-
-  /* WATER */
   .water-section { background: var(--white); border-radius: 16px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(92,61,46,0.08); }
   .water-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text-dark); margin-bottom: 4px; }
   .water-sub { font-size: 13px; color: var(--text-light); margin-bottom: 20px; }
@@ -85,8 +63,6 @@
   .water-bar-wrap { background: var(--blue-light); border-radius: 10px; height: 10px; overflow: hidden; margin-bottom: 20px; }
   .water-bar { height: 100%; background: linear-gradient(90deg, var(--blue-baby), var(--blue-mid)); border-radius: 10px; transition: width 0.4s ease; }
   .water-reset { display: block; width: 100%; padding: 13px; background: var(--blue-light); color: var(--brown-mid); border: none; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
-
-  /* PR */
   .pr-section { background: var(--white); border-radius: 16px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(92,61,46,0.08); }
   .pr-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text-dark); margin-bottom: 4px; }
   .pr-sub { font-size: 13px; color: var(--text-light); margin-bottom: 16px; }
@@ -110,8 +86,6 @@
   .pr-history-item .h-date { color: var(--text-light); }
   .pr-history-item.is-pr .h-weight { color: var(--pink-mid); }
   .section-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brown-light); margin: 20px 0 10px; }
-
-  /* Add exercise */
   .add-ex-row { display: flex; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--brown-pale); }
   .add-ex-input { flex: 1; padding: 10px 12px; border: 1.5px solid var(--brown-pale); border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--text-dark); background: var(--cream); outline: none; }
   .add-ex-input:focus { border-color: var(--brown-light); }
@@ -134,72 +108,84 @@
   <div class="tab" onclick="showTab('pr')">🏆 PRs</div>
 </div>
 
-<!-- WORKOUT TAB -->
 <div id="tab-workout" class="content">
 
+  <!-- Monday -->
   <div class="day-card">
     <div class="day-header" onclick="toggleDay('mon')">
-      <div class="day-header-left"><div class="day-dot" style="background:#E8A4B0"></div><div><div class="day-title-text">Monday</div><div class="day-sub-text">Glutes & Quads · Heavy day</div></div></div>
+      <div class="day-header-left"><div class="day-dot" style="background:#E8A4B0"></div><div><div class="day-title-text">Monday 🍑</div><div class="day-sub-text">Glutes & Quads</div></div></div>
       <div class="day-progress" id="prog-mon">0/4</div>
     </div>
     <div class="exercise-list" id="day-mon">
-      <div class="exercise-item" onclick="toggle('mon',0)"><div class="checkbox" id="mon-0"></div><div class="exercise-name" id="mon-name-0">Hip Thrust (heavy)</div><div class="exercise-sets">4 × 8</div></div>
-      <div class="exercise-item" onclick="toggle('mon',1)"><div class="checkbox" id="mon-1"></div><div class="exercise-name" id="mon-name-1">Bulgarian Split Squat</div><div class="exercise-sets">3 × 12</div></div>
-      <div class="exercise-item" onclick="toggle('mon',2)"><div class="checkbox" id="mon-2"></div><div class="exercise-name" id="mon-name-2">Leg Press – high stance</div><div class="exercise-sets">3 × 12</div></div>
-      <div class="exercise-item" onclick="toggle('mon',3)"><div class="checkbox" id="mon-3"></div><div class="exercise-name" id="mon-name-3">Leg Extension</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('mon',0)"><div class="checkbox" id="mon-0"></div><div class="exercise-name" id="mon-name-0">Hip Thrust (Heavy)</div><div class="exercise-sets">4 × 8</div></div>
+      <div class="exercise-item" onclick="toggle('mon',1)"><div class="checkbox" id="mon-1"></div><div class="exercise-name" id="mon-name-1">Bulgarian Split Squat</div><div class="exercise-sets">3 × 10–12 each</div></div>
+      <div class="exercise-item" onclick="toggle('mon',2)"><div class="checkbox" id="mon-2"></div><div class="exercise-name" id="mon-name-2">Leg Press (High Stance)</div><div class="exercise-sets">3 × 10–12</div></div>
+      <div class="exercise-item" onclick="toggle('mon',3)"><div class="checkbox" id="mon-3"></div><div class="exercise-name" id="mon-name-3">Leg Extension</div><div class="exercise-sets">3 × 12–15</div></div>
     </div>
   </div>
 
+  <!-- Tuesday -->
   <div class="day-card">
     <div class="day-header" onclick="toggleDay('tue')">
-      <div class="day-header-left"><div class="day-dot" style="background:#B8D8E8"></div><div><div class="day-title-text">Tuesday</div><div class="day-sub-text">Back & Arms</div></div></div>
+      <div class="day-header-left"><div class="day-dot" style="background:#B8D8E8"></div><div><div class="day-title-text">Tuesday 💪</div><div class="day-sub-text">Back & Arms</div></div></div>
       <div class="day-progress" id="prog-tue">0/5</div>
     </div>
     <div class="exercise-list" id="day-tue">
-      <div class="exercise-item" onclick="toggle('tue',0)"><div class="checkbox" id="tue-0"></div><div class="exercise-name" id="tue-name-0">Lat Pulldown</div><div class="exercise-sets">3 × 12</div></div>
-      <div class="exercise-item" onclick="toggle('tue',1)"><div class="checkbox" id="tue-1"></div><div class="exercise-name" id="tue-name-1">Seated Row Machine</div><div class="exercise-sets">3 × 12</div></div>
-      <div class="exercise-item" onclick="toggle('tue',2)"><div class="checkbox" id="tue-2"></div><div class="exercise-name" id="tue-name-2">Face Pulls</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('tue',0)"><div class="checkbox" id="tue-0"></div><div class="exercise-name" id="tue-name-0">Lat Pulldown</div><div class="exercise-sets">3 × 10–12</div></div>
+      <div class="exercise-item" onclick="toggle('tue',1)"><div class="checkbox" id="tue-1"></div><div class="exercise-name" id="tue-name-1">Seated Row Machine</div><div class="exercise-sets">3 × 10–12</div></div>
+      <div class="exercise-item" onclick="toggle('tue',2)"><div class="checkbox" id="tue-2"></div><div class="exercise-name" id="tue-name-2">Face Pulls</div><div class="exercise-sets">3 × 12–15</div></div>
       <div class="exercise-item" onclick="toggle('tue',3)"><div class="checkbox" id="tue-3"></div><div class="exercise-name" id="tue-name-3">Cable Tricep Pushdown</div><div class="exercise-sets">3 × 12</div></div>
       <div class="exercise-item" onclick="toggle('tue',4)"><div class="checkbox" id="tue-4"></div><div class="exercise-name" id="tue-name-4">Hammer Curls</div><div class="exercise-sets">3 × 12</div></div>
     </div>
   </div>
 
+  <!-- Wednesday -->
   <div class="day-card">
     <div class="day-header" onclick="toggleDay('wed')">
-      <div class="day-header-left"><div class="day-dot" style="background:#C4A882"></div><div><div class="day-title-text">Wednesday</div><div class="day-sub-text">Cardio & Abs</div></div></div>
-      <div class="day-progress" id="prog-wed">0/4</div>
+      <div class="day-header-left"><div class="day-dot" style="background:#C4A882"></div><div><div class="day-title-text">Wednesday 🔥</div><div class="day-sub-text">Stairmaster & Abs A</div></div></div>
+      <div class="day-progress" id="prog-wed">0/5</div>
     </div>
     <div class="exercise-list" id="day-wed">
-      <div class="exercise-item" onclick="toggle('wed',0)"><div class="checkbox" id="wed-0"></div><div class="exercise-name" id="wed-name-0">Stairmaster</div><div class="exercise-sets">15 min</div></div>
-      <div class="exercise-item" onclick="toggle('wed',1)"><div class="checkbox" id="wed-1"></div><div class="exercise-name" id="wed-name-1">In and Outs</div><div class="exercise-sets">3 × 12</div></div>
-      <div class="exercise-item" onclick="toggle('wed',2)"><div class="checkbox" id="wed-2"></div><div class="exercise-name" id="wed-name-2">Bicycle Crunches</div><div class="exercise-sets">3 × 12</div></div>
-      <div class="exercise-item" onclick="toggle('wed',3)"><div class="checkbox" id="wed-3"></div><div class="exercise-name" id="wed-name-3">Windshield Wipers</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="section-label">Cardio</div>
+      <div class="exercise-item" onclick="toggle('wed',0)"><div class="checkbox" id="wed-0"></div><div class="exercise-name" id="wed-name-0">Stairmaster</div><div class="exercise-sets">15–20 min</div></div>
+      <div class="section-label">Abs A</div>
+      <div class="exercise-item" onclick="toggle('wed',1)"><div class="checkbox" id="wed-1"></div><div class="exercise-name" id="wed-name-1">In & Outs</div><div class="exercise-sets">3 × 10</div></div>
+      <div class="exercise-item" onclick="toggle('wed',2)"><div class="checkbox" id="wed-2"></div><div class="exercise-name" id="wed-name-2">Russian Twists (light weight)</div><div class="exercise-sets">3 × 15</div></div>
+      <div class="exercise-item" onclick="toggle('wed',3)"><div class="checkbox" id="wed-3"></div><div class="exercise-name" id="wed-name-3">Dead Bugs</div><div class="exercise-sets">3 × 10</div></div>
+      <div class="exercise-item" onclick="toggle('wed',4)"><div class="checkbox" id="wed-4"></div><div class="exercise-name" id="wed-name-4">Plank</div><div class="exercise-sets">3 × 40 sec</div></div>
     </div>
   </div>
 
+  <!-- Thursday -->
   <div class="day-card">
     <div class="day-header" onclick="toggleDay('thu')">
-      <div class="day-header-left"><div class="day-dot" style="background:#E8A4B0"></div><div><div class="day-title-text">Thursday</div><div class="day-sub-text">Glutes & Hamstrings</div></div></div>
+      <div class="day-header-left"><div class="day-dot" style="background:#E8A4B0"></div><div><div class="day-title-text">Thursday 🍑</div><div class="day-sub-text">Glutes & Hamstrings</div></div></div>
       <div class="day-progress" id="prog-thu">0/4</div>
     </div>
     <div class="exercise-list" id="day-thu">
-      <div class="exercise-item" onclick="toggle('thu',0)"><div class="checkbox" id="thu-0"></div><div class="exercise-name" id="thu-name-0">Hip Thrust – high rep</div><div class="exercise-sets">3 × 12</div></div>
-      <div class="exercise-item" onclick="toggle('thu',1)"><div class="checkbox" id="thu-1"></div><div class="exercise-name" id="thu-name-1">Bulgarian Split Squat</div><div class="exercise-sets">3 × 12</div></div>
-      <div class="exercise-item" onclick="toggle('thu',2)"><div class="checkbox" id="thu-2"></div><div class="exercise-name" id="thu-name-2">Glute Kickback Machine</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('thu',0)"><div class="checkbox" id="thu-0"></div><div class="exercise-name" id="thu-name-0">Hip Thrust (Higher Reps)</div><div class="exercise-sets">3 × 12</div></div>
+      <div class="exercise-item" onclick="toggle('thu',1)"><div class="checkbox" id="thu-1"></div><div class="exercise-name" id="thu-name-1">Bulgarian Split Squat</div><div class="exercise-sets">3 × 10–12 each</div></div>
+      <div class="exercise-item" onclick="toggle('thu',2)"><div class="checkbox" id="thu-2"></div><div class="exercise-name" id="thu-name-2">Glute Kickback Machine</div><div class="exercise-sets">3 × 12–15</div></div>
       <div class="exercise-item" onclick="toggle('thu',3)"><div class="checkbox" id="thu-3"></div><div class="exercise-name" id="thu-name-3">Seated Hamstring Curl</div><div class="exercise-sets">3 × 12</div></div>
     </div>
   </div>
 
+  <!-- Friday -->
   <div class="day-card">
     <div class="day-header" onclick="toggleDay('fri')">
-      <div class="day-header-left"><div class="day-dot" style="background:#7BB8D4"></div><div><div class="day-title-text">Friday</div><div class="day-sub-text">Arms only</div></div></div>
-      <div class="day-progress" id="prog-fri">0/4</div>
+      <div class="day-header-left"><div class="day-dot" style="background:#7BB8D4"></div><div><div class="day-title-text">Friday 💪</div><div class="day-sub-text">Arms & Abs B</div></div></div>
+      <div class="day-progress" id="prog-fri">0/7</div>
     </div>
     <div class="exercise-list" id="day-fri">
+      <div class="section-label">Arms</div>
       <div class="exercise-item" onclick="toggle('fri',0)"><div class="checkbox" id="fri-0"></div><div class="exercise-name" id="fri-name-0">Cable Tricep Pushdown</div><div class="exercise-sets">3 × 12</div></div>
       <div class="exercise-item" onclick="toggle('fri',1)"><div class="checkbox" id="fri-1"></div><div class="exercise-name" id="fri-name-1">Tricep Dip Machine</div><div class="exercise-sets">3 × 12</div></div>
       <div class="exercise-item" onclick="toggle('fri',2)"><div class="checkbox" id="fri-2"></div><div class="exercise-name" id="fri-name-2">Dumbbell Bicep Curl</div><div class="exercise-sets">3 × 12</div></div>
-      <div class="exercise-item" onclick="toggle('fri',3)"><div class="checkbox" id="fri-3"></div><div class="exercise-name" id="fri-name-3">Stairmaster</div><div class="exercise-sets">15 min</div></div>
+      <div class="section-label">Abs B</div>
+      <div class="exercise-item" onclick="toggle('fri',3)"><div class="checkbox" id="fri-3"></div><div class="exercise-name" id="fri-name-3">Bicycle Crunches</div><div class="exercise-sets">3 × 15</div></div>
+      <div class="exercise-item" onclick="toggle('fri',4)"><div class="checkbox" id="fri-4"></div><div class="exercise-name" id="fri-name-4">Knee Tucks</div><div class="exercise-sets">3 × 15</div></div>
+      <div class="exercise-item" onclick="toggle('fri',5)"><div class="checkbox" id="fri-5"></div><div class="exercise-name" id="fri-name-5">Leg Raises</div><div class="exercise-sets">3 × 10</div></div>
+      <div class="exercise-item" onclick="toggle('fri',6)"><div class="checkbox" id="fri-6"></div><div class="exercise-name" id="fri-name-6">Plank</div><div class="exercise-sets">3 × 40 sec</div></div>
     </div>
   </div>
 
@@ -230,7 +216,7 @@
 <div id="tab-pr" class="content" style="display:none;">
   <div class="pr-section">
     <div class="pr-title">Personal Records</div>
-    <div class="pr-sub">Log your weight each session — your PR and full history are saved. Add custom exercises below!</div>
+    <div class="pr-sub">Log your weight — your PR and history are saved automatically.</div>
     <div class="section-eyebrow">Glutes & Legs</div>
     <div id="pr-list-glutes"></div>
     <div class="section-eyebrow">Back & Arms</div>
@@ -238,7 +224,7 @@
     <div class="section-eyebrow">Custom</div>
     <div id="pr-list-custom"></div>
     <div class="add-ex-row">
-      <input class="add-ex-input" id="newExName" placeholder="Add exercise (e.g. Hip Abductor)" />
+      <input class="add-ex-input" id="newExName" placeholder="Add exercise name..." />
       <button class="add-ex-btn" onclick="addCustomExercise()">+ Add</button>
     </div>
     <button class="pr-reset-btn" onclick="resetAllPRs()">Reset all PRs ↺</button>
@@ -246,57 +232,52 @@
 </div>
 
 <script>
-  const checks = { mon:[false,false,false,false], tue:[false,false,false,false,false], wed:[false,false,false,false], thu:[false,false,false,false], fri:[false,false,false,false] };
-  const totals = { mon:4, tue:5, wed:4, thu:4, fri:4 };
+  const checks = { mon:[false,false,false,false], tue:[false,false,false,false,false], wed:[false,false,false,false,false], thu:[false,false,false,false], fri:[false,false,false,false,false,false,false] };
+  const totals = { mon:4, tue:5, wed:5, thu:4, fri:7 };
   let water = [false,false,false];
   let prData = {};
   let customExercises = [];
 
   const builtinExercises = {
-    glutes: ['Hip Thrust (heavy)','Bulgarian Split Squat','Leg Press','Leg Extension','Glute Kickback Machine','Seated Hamstring Curl'],
-    arms: ['Lat Pulldown','Seated Row Machine','Cable Tricep Pushdown','Hammer Curls','Tricep Dip Machine','Dumbbell Bicep Curl']
+    glutes: ['Hip Thrust (Heavy)','Bulgarian Split Squat','Leg Press','Leg Extension','Glute Kickback Machine','Seated Hamstring Curl'],
+    arms: ['Lat Pulldown','Seated Row Machine','Face Pulls','Cable Tricep Pushdown','Hammer Curls','Tricep Dip Machine','Dumbbell Bicep Curl']
   };
 
-  // Week calculation - start date May 8 2025
   const START_DATE = new Date('2025-05-08');
   function getWeekInfo() {
     const now = new Date();
-    const diff = Math.floor((now - START_DATE) / (7 * 24 * 60 * 60 * 1000));
-    const weekNum = Math.max(1, diff + 1);
+    const diff = Math.floor((now - START_DATE) / (7*24*60*60*1000));
+    const weekNum = Math.max(1, diff+1);
     const weekStart = new Date(START_DATE);
-    weekStart.setDate(START_DATE.getDate() + (weekNum - 1) * 7);
+    weekStart.setDate(START_DATE.getDate()+(weekNum-1)*7);
     const weekEnd = new Date(weekStart);
-    weekEnd.setDate(weekStart.getDate() + 6);
-    const opts = { month: 'short', day: 'numeric' };
-    const startStr = weekStart.toLocaleDateString('en-US', opts);
-    const endStr = weekEnd.toLocaleDateString('en-US', opts);
-    return { weekNum, range: `${startStr} – ${endStr}` };
+    weekEnd.setDate(weekStart.getDate()+6);
+    const opts = {month:'short',day:'numeric'};
+    return { weekNum, range: `${weekStart.toLocaleDateString('en-US',opts)} – ${weekEnd.toLocaleDateString('en-US',opts)}` };
   }
 
-  function formatDate(d) {
-    return new Date(d).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
-  }
+  function formatDate(d) { return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
 
   function loadState() {
-    try { const c = localStorage.getItem('michelle-checks'); if(c) Object.assign(checks, JSON.parse(c)); } catch(e){}
-    try { const w = localStorage.getItem('michelle-water'); if(w) water = JSON.parse(w); } catch(e){}
-    try { const p = localStorage.getItem('michelle-prs-v3'); if(p) prData = JSON.parse(p); } catch(e){}
-    try { const x = localStorage.getItem('michelle-custom-ex'); if(x) customExercises = JSON.parse(x); } catch(e){}
-    const info = getWeekInfo();
-    document.getElementById('weekBadge').textContent = `Week ${info.weekNum}`;
-    document.getElementById('weekDates').textContent = info.range;
+    try { const c=localStorage.getItem('michelle-checks'); if(c) Object.assign(checks,JSON.parse(c)); } catch(e){}
+    try { const w=localStorage.getItem('michelle-water'); if(w) water=JSON.parse(w); } catch(e){}
+    try { const p=localStorage.getItem('michelle-prs-v3'); if(p) prData=JSON.parse(p); } catch(e){}
+    try { const x=localStorage.getItem('michelle-custom-ex'); if(x) customExercises=JSON.parse(x); } catch(e){}
+    const info=getWeekInfo();
+    document.getElementById('weekBadge').textContent=`Week ${info.weekNum}`;
+    document.getElementById('weekDates').textContent=info.range;
     renderAll();
   }
 
-  function save(key,val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+  function save(key,val) { try { localStorage.setItem(key,JSON.stringify(val)); } catch(e){} }
 
   function renderAll() {
-    Object.keys(checks).forEach(day => {
-      checks[day].forEach((v,i) => {
-        const cb = document.getElementById(`${day}-${i}`);
-        const nm = document.getElementById(`${day}-name-${i}`);
-        if(cb) cb.className = 'checkbox'+(v?' checked':'');
-        if(nm) nm.className = 'exercise-name'+(v?' done':'');
+    Object.keys(checks).forEach(day=>{
+      checks[day].forEach((v,i)=>{
+        const cb=document.getElementById(`${day}-${i}`);
+        const nm=document.getElementById(`${day}-name-${i}`);
+        if(cb) cb.className='checkbox'+(v?' checked':'');
+        if(nm) nm.className='exercise-name'+(v?' done':'');
       });
       updateProgress(day);
     });
@@ -305,55 +286,55 @@
   }
 
   function toggle(day,idx) {
-    checks[day][idx] = !checks[day][idx];
-    document.getElementById(`${day}-${idx}`).className = 'checkbox'+(checks[day][idx]?' checked':'');
-    document.getElementById(`${day}-name-${idx}`).className = 'exercise-name'+(checks[day][idx]?' done':'');
+    checks[day][idx]=!checks[day][idx];
+    document.getElementById(`${day}-${idx}`).className='checkbox'+(checks[day][idx]?' checked':'');
+    document.getElementById(`${day}-name-${idx}`).className='exercise-name'+(checks[day][idx]?' done':'');
     updateProgress(day);
-    save('michelle-checks', checks);
+    save('michelle-checks',checks);
   }
 
   function updateProgress(day) {
-    const done = checks[day].filter(Boolean).length;
-    const el = document.getElementById(`prog-${day}`);
+    const done=checks[day].filter(Boolean).length;
+    const el=document.getElementById(`prog-${day}`);
     if(!el) return;
-    el.textContent = `${done}/${totals[day]}`;
-    el.className = 'day-progress'+(done===totals[day]?' done':'');
+    el.textContent=`${done}/${totals[day]}`;
+    el.className='day-progress'+(done===totals[day]?' done':'');
   }
 
   function toggleDay(day) { document.getElementById(`day-${day}`).classList.toggle('open'); }
 
   function resetWeek() {
     if(!confirm('Reset all checkboxes for the week?')) return;
-    Object.keys(checks).forEach(day => { checks[day] = checks[day].map(()=>false); });
+    Object.keys(checks).forEach(day=>{checks[day]=checks[day].map(()=>false);});
     renderAll();
-    save('michelle-checks', checks);
+    save('michelle-checks',checks);
   }
 
   function toggleBottle(i) { water[i]=!water[i]; renderWater(); save('michelle-water',water); }
 
   function renderWater() {
-    const done = water.filter(Boolean).length;
-    water.forEach((v,i) => {
-      document.getElementById(`fill-${i}`).style.height = v?'90%':'0%';
-      document.getElementById(`bottle-${i}`).style.borderColor = v?'#7BB8D4':'#B8D8E8';
+    const done=water.filter(Boolean).length;
+    water.forEach((v,i)=>{
+      document.getElementById(`fill-${i}`).style.height=v?'90%':'0%';
+      document.getElementById(`bottle-${i}`).style.borderColor=v?'#7BB8D4':'#B8D8E8';
     });
-    document.getElementById('waterText').textContent = `${done*24} / 72 oz today`;
-    document.getElementById('waterBar').style.width = `${(done/3)*100}%`;
+    document.getElementById('waterText').textContent=`${done*24} / 72 oz today`;
+    document.getElementById('waterBar').style.width=`${(done/3)*100}%`;
   }
 
   function resetWater() { water=[false,false,false]; renderWater(); save('michelle-water',water); }
 
-  function renderPRList(exercises, containerId, isCustom) {
-    const container = document.getElementById(containerId);
-    container.innerHTML = '';
-    exercises.forEach(ex => {
-      const data = prData[ex]||null;
-      const best = data?data.best:null;
-      const history = data?(data.history||[]):[];
-      const safeId = ex.replace(/[\s()]/g,'-');
-      const div = document.createElement('div');
-      div.className = 'pr-item';
-      const histHTML = history.length>0?`
+  function renderPRList(exercises,containerId,isCustom) {
+    const container=document.getElementById(containerId);
+    container.innerHTML='';
+    exercises.forEach(ex=>{
+      const data=prData[ex]||null;
+      const best=data?data.best:null;
+      const history=data?(data.history||[]):[];
+      const safeId=ex.replace(/[\s()]/g,'-');
+      const div=document.createElement('div');
+      div.className='pr-item';
+      const histHTML=history.length>0?`
         <div class="pr-history-title">History</div>
         <div class="pr-history-list">
           ${[...history].reverse().map(h=>`
@@ -361,9 +342,9 @@
               <span class="h-weight">${h.weight} lbs ${best&&h.weight===best.weight&&h.date===best.date?'🏆':''}</span>
               <span class="h-date">${formatDate(h.date)}</span>
             </div>`).join('')}
-        </div>` : '';
-      const deleteBtn = isCustom ? `<button class="pr-delete-btn" onclick="deleteCustomExercise('${ex}')">Remove</button>` : '';
-      div.innerHTML = `
+        </div>`:'';
+      const deleteBtn=isCustom?`<button class="pr-delete-btn" onclick="deleteCustomExercise('${ex}')">Remove</button>`:'';
+      div.innerHTML=`
         <div class="pr-exercise-name">${ex} ${deleteBtn}</div>
         <div class="pr-inputs">
           <input class="pr-input" id="pr-input-${safeId}" type="number" inputmode="decimal" placeholder="Weight (lbs)" min="0"/>
@@ -381,16 +362,16 @@
   }
 
   function renderPRs() {
-    renderPRList(builtinExercises.glutes, 'pr-list-glutes', false);
-    renderPRList(builtinExercises.arms, 'pr-list-arms', false);
-    renderPRList(customExercises, 'pr-list-custom', true);
+    renderPRList(builtinExercises.glutes,'pr-list-glutes',false);
+    renderPRList(builtinExercises.arms,'pr-list-arms',false);
+    renderPRList(customExercises,'pr-list-custom',true);
   }
 
   function savePR(ex) {
-    const safeId = ex.replace(/[\s()]/g,'-');
-    const val = parseFloat(document.getElementById(`pr-input-${safeId}`).value);
+    const safeId=ex.replace(/[\s()]/g,'-');
+    const val=parseFloat(document.getElementById(`pr-input-${safeId}`).value);
     if(!val||val<=0) return;
-    const now = new Date().toISOString();
+    const now=new Date().toISOString();
     if(!prData[ex]) prData[ex]={best:null,history:[]};
     prData[ex].history.push({weight:val,date:now});
     if(!prData[ex].best||val>=prData[ex].best.weight) prData[ex].best={weight:val,date:now};
@@ -400,32 +381,32 @@
   }
 
   function addCustomExercise() {
-    const input = document.getElementById('newExName');
-    const name = input.value.trim();
-    if(!name || customExercises.includes(name)) return;
+    const input=document.getElementById('newExName');
+    const name=input.value.trim();
+    if(!name||customExercises.includes(name)) return;
     customExercises.push(name);
-    save('michelle-custom-ex', customExercises);
-    input.value = '';
+    save('michelle-custom-ex',customExercises);
+    input.value='';
     renderPRs();
   }
 
   function deleteCustomExercise(ex) {
-    if(!confirm(`Remove "${ex}" from your PR list?`)) return;
-    customExercises = customExercises.filter(e=>e!==ex);
-    save('michelle-custom-ex', customExercises);
+    if(!confirm(`Remove "${ex}"?`)) return;
+    customExercises=customExercises.filter(e=>e!==ex);
+    save('michelle-custom-ex',customExercises);
     renderPRs();
   }
 
   function resetAllPRs() {
     if(!confirm('Reset ALL PR history? This cannot be undone.')) return;
-    prData = {};
-    save('michelle-prs-v3', prData);
+    prData={};
+    save('michelle-prs-v3',prData);
     renderPRs();
   }
 
   function showTab(tab) {
-    ['workout','water','pr'].forEach(t=>{ document.getElementById(`tab-${t}`).style.display=t===tab?'block':'none'; });
-    document.querySelectorAll('.tab').forEach((el,i)=>{ el.className='tab'+(['workout','water','pr'][i]===tab?' active':''); });
+    ['workout','water','pr'].forEach(t=>{document.getElementById(`tab-${t}`).style.display=t===tab?'block':'none';});
+    document.querySelectorAll('.tab').forEach((el,i)=>{el.className='tab'+(['workout','water','pr'][i]===tab?' active':'');});
   }
 
   loadState();
